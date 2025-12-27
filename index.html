@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SHAASTRA-26 MARKETING INTERNS — Leaderboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-inner">
+        <h1>🏆 SHAASTRA-26 MARKETING INTERNS</h1>
+        <p class="subtitle">Leaderboard — Name & Total Points</p>
+        <div class="hero-actions">
+          <!-- Admin access: Press Ctrl+Shift+A to open admin login -->
+          <button id="adminBtn" class="btn btn-outline" style="display:none;">🔐 Admin Login</button>
+          <button id="downloadBtn" class="btn btn-primary" title="Download current data.json" style="display:none;">⬇ Download data.json</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <div class="card-header">
+          <h2>Leaderboard</h2>
+          <div class="controls">
+            <label class="small">Sort:</label>
+            <select id="sortSelect">
+              <option value="points_desc">Top Points</option>
+              <option value="points_asc">Lowest Points</option>
+              <option value="name_asc">Name A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="leaderboard" class="leaderboard-table" aria-live="polite">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Total Points</th>
+                <th class="actions-col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tbody">
+              <!-- rows populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Admin Panel Modal -->
+    <div id="adminPanel" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <div class="modal-backdrop"></div>
+      <div class="modal-card">
+        <header class="modal-header">
+          <h3 id="adminTitle">🛠 Admin — Manage Participants</h3>
+          <button class="modal-close" id="closeAdmin">✕</button>
+        </header>
+        <div class="modal-body">
+          <form id="entryForm">
+            <div class="form-row">
+              <label>Name</label>
+              <input id="nameInput" required placeholder="Participant name">
+            </div>
+            <div class="form-row">
+              <label>Total Points</label>
+              <input id="pointsInput" type="number" min="0" required placeholder="0">
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">💾 Save</button>
+              <button type="button" id="newBtn" class="btn btn-outline">➕ New</button>
+              <button type="button" id="downloadJsonBtn" class="btn btn-accent">⬇ Download JSON</button>
+              <button type="button" id="copyJsonBtn" class="btn">📋 Copy JSON</button>
+            </div>
+          </form>
+
+          <hr>
+          <p class="note">Only admins can edit entries. After making changes, click <strong>Download JSON</strong> to get the updated <code>data.json</code> file. Then commit &amp; push it to your GitHub repo so the leaderboard updates on the live site.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Login Prompt Modal -->
+    <div id="loginPrompt" class="modal hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-card small">
+        <header class="modal-header">
+          <h3>🔐 Admin Login</h3>
+          <button class="modal-close" id="closeLogin">✕</button>
+        </header>
+        <div class="modal-body">
+          <label>Enter admin password</label>
+          <input id="adminPasswordInput" type="password" placeholder="••••••">
+          <div class="login-actions">
+            <button id="submitLogin" class="btn btn-primary">Unlock</button>
+            <button id="cancelLogin" class="btn btn-outline">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>SHAASTRA-26 Marketing Interns Leaderboard • Hosted on GitHub Pages</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
